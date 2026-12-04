@@ -14,7 +14,7 @@ jblab_wide_events:
 
 ## Messenger
 
-The bundle registers `WideEventMiddleware` as Messenger middleware when enabled. Add it to a bus if the application's Messenger configuration does not automatically use tagged middleware:
+The bundle registers `WideEventMiddleware` as a service when enabled. Add it to each bus you want instrumented:
 
 ```yaml
 # config/packages/messenger.yaml
@@ -26,7 +26,7 @@ framework:
                     - Jblab\WideEvents\Messenger\WideEventMiddleware
 ```
 
-The bundle's service ID is `Jblab\WideEvents\Messenger\WideEventMiddleware`. The middleware emits on success and failure, captures retry count and handler identity when available, and resets shared context in all cases.
+The service ID is `jblab_wide_events.messenger_middleware`, aliased as `Jblab\WideEvents\Messenger\WideEventMiddleware`. The middleware emits on success and failure, captures retry count and handler identity when available, and resets shared context in all cases.
 
 Messages carry only the four correlation identifiers in `WideEventCorrelationStamp`: `request_id`, `trace_id`, `span_id`, and `causation_id`.
 

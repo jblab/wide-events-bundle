@@ -104,6 +104,8 @@ final class JblabWideEventsBundle extends AbstractBundle
             service('jblab_wide_events.emitter'),
             service('jblab_wide_events.limits'),
             $openTelemetry,
-        ])->tag('messenger.middleware');
+        ]);
+        // Not tagged: Messenger 8.2+ would add a tagged middleware to buses itself; applications list it per bus instead.
+        $services->alias(WideEventMiddleware::class, 'jblab_wide_events.messenger_middleware');
     }
 }
