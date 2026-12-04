@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        php: ['8.2', '8.3', '8.4', '8.5']
+        php: ['8.2', '8.3', '8.4', '8.5', '8.6']
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
@@ -26,7 +26,9 @@ jobs:
       - run: composer tools:upgrade
       - run: composer tools:run:php-lint
       - run: composer tools:run:phpstan
+      # php-cs-fixer only supports syntax up to PHP 8.5; style is version-independent.
       - run: composer tools:run:php-cs-fixer
+        if: matrix.php != '8.6'
 
   coverage:
     runs-on: ubuntu-latest

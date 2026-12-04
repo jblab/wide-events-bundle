@@ -23,7 +23,7 @@ ADD --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/relea
 RUN set -e; \
     apk add --no-cache git bash
 
-RUN install-php-extensions @composer
+RUN install-php-extensions @composer mbstring
 
 USER $APP_USER
 WORKDIR $APP_DIR
