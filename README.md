@@ -152,7 +152,7 @@ See the detailed [configuration documentation](docs/configuration.md) for redact
 
 Development commands use Docker so the host PHP installation is not required. Install [Just](https://github.com/casey/just) and Docker first.
 
-The `justfile` uses PHP 8.2 for local commands and runs the test suite across PHP 8.2, 8.3, 8.4, and 8.5:
+The `justfile` uses PHP 8.2 for local commands and runs the test suite across PHP 8.2, 8.3, 8.4, 8.5, and 8.6:
 
 ```bash
 just help
