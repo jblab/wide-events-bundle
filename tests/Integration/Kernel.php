@@ -40,7 +40,7 @@ final class Kernel extends BaseKernel
 
     public function getCacheDir(): string
     {
-        return sys_get_temp_dir() . '/jblab-wide-events-test/' . spl_object_hash($this);
+        return sys_get_temp_dir() . '/jblab-wide-events-test/' . spl_object_id($this);
     }
 
     protected function configureContainer(ContainerConfigurator $container): void
