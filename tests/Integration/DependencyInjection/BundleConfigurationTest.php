@@ -18,6 +18,7 @@ use Jblab\WideEvents\Core\Emission\EventEmitterInterface;
 use Jblab\WideEvents\Core\Emission\InMemoryEventEmitter;
 use Jblab\WideEvents\Core\Event\WideEventContext;
 use Jblab\WideEvents\JblabWideEventsBundle;
+use Jblab\WideEvents\Messenger\WideEventMiddleware;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
@@ -47,6 +48,7 @@ final class BundleConfigurationTest extends TestCase
         ], $container);
 
         self::assertTrue($container->hasDefinition('jblab_wide_events.messenger_middleware'));
+        self::assertSame('jblab_wide_events.messenger_middleware', (string) $container->getAlias(WideEventMiddleware::class));
         self::assertSame('jblab_wide_events.context', (string) $container->getAlias(WideEventContext::class));
         self::assertFalse($container->getAlias(WideEventContext::class)->isPublic());
         self::assertSame('jblab_wide_events.emitter', (string) $container->getAlias(EventEmitterInterface::class));
