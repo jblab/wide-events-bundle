@@ -5,6 +5,11 @@ on:
     branches: [main]
     types: [completed]
 
+# Back-to-back merges must not race to compute and tag the same version.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
     name: Release version
