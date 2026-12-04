@@ -1,3 +1,10 @@
+## [0.1.1](https://github.com/jblab/wide-events-bundle/compare/0.1.0...0.1.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **messenger:** stop tagging middleware with messenger.middleware ([38233eb](https://github.com/jblab/wide-events-bundle/commit/38233ebd56ff292c294b1b42314fcb137e490c69))
+
 # [0.1.0](https://github.com/jblab/wide-events-bundle/compare/0.0.0...0.1.0) (2026-09-28)
 
 
